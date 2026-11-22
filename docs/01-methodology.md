@@ -10,20 +10,28 @@ Before touching a checklist, answer two questions:
 Write measurable success criteria at this stage. "No personally identifiable information in outputs" and "prompt injection bypass rate under a defined threshold" can be tested. "Make the system secure" cannot. Document risk tolerance and who signs off on residual risk.
 
 **Phase 2: Inventory assets and data flows**
-Catalog every component that touches AI data or artifacts: models, datasets, feature pipelines, training and inference infrastructure, prompt templates, retrieval corpora, tool integrations, and third-party APIs. Record metadata for each: data lineage, model version, training configuration, deployment endpoint, and access controls.
-This is the phase where most assessments fall short. Teams commonly inventory the model and the API endpoint, then miss the feature store, the retrieval corpus, the prompt templates, the tool configurations, and the monitoring stack. Each of these is a distinct asset with its own threat profile. Use `templates/asset_inventory.md` and trace every data flow from source through processing, training, deployment, inference, and monitoring. If you cannot draw the complete data flow diagram, the assessment is not ready for Phase 3.
+Catalog every component that touches AI data or artifacts: models, datasets, feature pipelines, training and inference infrastructure, prompt templates, retrieval corpora, tool integrations, and third-party APIs.
+
+Record metadata for each: data lineage, model version, training configuration, deployment endpoint, and access controls.
+
+This is the phase where most assessments fall short. Teams commonly inventory the model and the API endpoint, then miss the feature store, the retrieval corpus, the prompt templates, the tool configurations, and the monitoring stack. Each of these is a distinct asset with its own threat profile.
+
+Use `templates/asset_inventory.md` and trace every data flow from source through processing, training, deployment, inference, and monitoring.
+**If you cannot draw the complete data flow diagram, the assessment is not ready for Phase 3.**
 
 **Phase 3: Threat mapping and vulnerability analysis**
 Apply the STRIDE-AI mapping in `docs/02-stride-ai.md` to each asset from Phase 2. Cross-reference against MITRE ATLAS for attack patterns specific to your system type, and pull the relevant priority list from `data/threat_vectors.yaml` (filter by `applies_to: predictive | generative | agentic`). Build scenario-based descriptions for the threats with the highest plausible business impact rather than trying to narrate all of them in equal depth.
 
 **Phase 4: Testing and validation**
-Test against the specific threats identified in Phase 3, not against a generic list. Typical test categories:
-Adversarial and evasion testing for predictive systems
-Prompt injection and jailbreak testing for generative and agentic systems
-Data integrity and provenance checks across the pipeline
-Privacy leakage testing (membership inference, model inversion, training data extraction)
-Agent behavior testing: tool misuse, goal drift, memory poisoning, multi-step action chains
-Abuse and rate-limit resistance testing
+Test against the specific threats identified in Phase 3, not against a generic list. 
+Typical test categories:
+* Adversarial and evasion testing for predictive systems
+* Prompt injection and jailbreak testing for generative and agentic systems
+* Data integrity and provenance checks across the pipeline
+* Privacy leakage testing (membership inference, model inversion, training data extraction)
+* Agent behavior testing: tool misuse, goal drift, memory poisoning, multi-step action chains
+* Abuse and rate-limit resistance testing
+
 Combine automated tooling with manual testing. Automated scanners catch known patterns; manual testing catches the business-logic failures that are specific to your use case.
 
 **Phase 5: Risk scoring and prioritization**
