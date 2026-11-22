@@ -34,7 +34,7 @@ Implement layered controls matched to the finding: access control, input validat
 
 Set up ongoing monitoring for performance drift, anomalous behavior, and security signals, and route findings from monitoring back into Phase 3 on a defined schedule rather than waiting for the next full assessment cycle.
 
-## Built versus bought: what changes
+**Built versus bought: what changes**
 
 | | Built in-house | Procured or fine-tuned |
 |---|---|---|
