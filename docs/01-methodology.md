@@ -30,11 +30,18 @@ Combine automated tooling with manual testing. Automated scanners catch known pa
 Score each finding on likelihood and impact using `templates/risk_register.csv`, and adjust for AI-specific factors: how easily the flaw can be triggered by an unauthenticated user, whether it requires a single query or a sustained campaign, and what downstream action or disclosure results. Teams with a more mature program should consider the OWASP AI Vulnerability Scoring System, which was designed specifically for AI risk including agentic systems, in place of the simplified matrix included here.
 
 **Phase 6: Mitigation and continuous monitoring**
-Implement layered controls matched to the finding: access control, input validation, rate limiting, adversarial training, differential privacy, output filtering, structured logging, and human approval gates for high-risk actions. Set up ongoing monitoring for performance drift, anomalous behavior, and security signals, and route findings from monitoring back into Phase 3 on a defined schedule rather than waiting for the next full assessment cycle.
-Built versus bought: what changes
-	Built in-house	Procured or fine-tuned
-Training data inspection	Direct access, full lineage tracing possible	Limited to vendor disclosures and model cards
-Testing depth	Full adversarial and data-level testing	API-level and output-level testing only, unless the vendor provides a sandbox
-Change control	Enforced internally	Dependent on vendor's release process and notice period
-Primary controls	Data governance, training pipeline security, model validation	Vendor due diligence, contract terms, output filtering, monitoring
+Implement layered controls matched to the finding: access control, input validation, rate limiting, adversarial training, differential privacy, output filtering, structured logging, and human approval gates for high-risk actions.
+
+Set up ongoing monitoring for performance drift, anomalous behavior, and security signals, and route findings from monitoring back into Phase 3 on a defined schedule rather than waiting for the next full assessment cycle.
+
+## Built versus bought: what changes
+
+| | Built in-house | Procured or fine-tuned |
+|---|---|---|
+| **Training data inspection** | Direct access, full lineage tracing possible | Limited to vendor disclosures and model cards |
+| **Testing depth** | Full adversarial and data-level testing | API-level and output-level testing only, unless the vendor provides a sandbox |
+| **Change control** | Enforced internally | Dependent on vendor's release process and notice period |
+| **Primary controls** | Data governance, training pipeline security, model validation | Vendor due diligence, contract terms, output filtering, monitoring |
+
 Procured systems shift the assessment's center of gravity from Phase 2 and Phase 4 toward vendor due diligence and contractual controls. See the third-party vulnerability category in `data/vulnerabilities.yaml` for the specific items to check.
+
